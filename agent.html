@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>এজেন্ট প্যানেল | আক্তারুজ্জামান সজল</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{padding-bottom:30px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+.vr{display:flex;justify-content:space-between;gap:10px}.vr b{font-size:17px}.sn{text-align:center;min-width:74px;background:var(--soft);border-radius:12px;padding:4px;align-self:start}.sn strong{display:block;font-size:26px;line-height:1.2}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:0 10px;font-size:14px;margin:8px 0}.kv span{color:var(--mut)}
+.st{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.st span{width:110px;flex:none}.st i{height:12px;border-radius:6px;background:var(--gold)}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.big b{display:block;font-size:26px}
+#slip{position:fixed;inset:0;background:#000b;z-index:9;overflow:auto;padding:14px}#slip>div{max-width:420px;margin:0 auto;background:var(--card);padding:12px;border-radius:16px}#slip canvas{display:block;width:100%;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="bar"><img src="img/icon-192.png" alt=""><div><h1>এজেন্ট প্যানেল</h1><p>৮ নং ওয়ার্ড · কে.ডি.কে ইউনিয়ন</p></div><a href="index.html">← সাইট</a></header>
+<main>
+<div class="tabs"><button class="chip on" data-v="find">🔎 খুঁজুন</button><button class="chip" data-v="stat">📊 পরিসংখ্যান</button><button class="chip" data-v="adm">🔐 অ্যাডমিন</button></div>
+
+<div id="lock" class="card"><h2>অনুমোদিত এজেন্টদের জন্য</h2><label>এজেন্ট পিন<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label><button class="btn" id="enter" style="margin-top:12px">প্রবেশ করুন</button><p id="le" role="status"></p></div>
+
+<div id="find" hidden>
+ <div class="card"><input id="q" placeholder="নাম, পিতা/মাতার নাম, ভোটার নম্বর বা ক্রমিক" autocomplete="off" aria-label="খুঁজুন">
+  <div class="row" style="margin-top:8px"><button class="chip on" data-g="">সবাই</button><button class="chip" data-g="পুরুষ">পুরুষ</button><button class="chip" data-g="মহিলা">মহিলা</button></div>
+  <p class="m">ক্রমিক নং পুরুষ ও মহিলার আলাদা। <button class="chip" id="out">বের হন</button></p></div>
+ <p class="m" id="cnt"></p><div id="rs"></div>
+</div>
+<div id="stat" hidden></div>
+
+<div id="adm" hidden>
+ <div class="card" id="al"><h2>অ্যাডমিন লগইন</h2>
+  <label>পাসওয়ার্ড<input id="pw" type="password" autocomplete="current-password"></label>
+  <button class="btn" id="o1" style="margin-top:12px">ইমেইলে কোড পাঠান</button>
+  <div id="o2w" hidden><label>৬ সংখ্যার কোড<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="btn" id="o2" style="margin-top:12px">লগইন</button></div>
+  <p id="ae" role="status"></p></div>
+ <div id="ap" hidden>
+  <div class="card"><h2>সাইটের তথ্য</h2><div id="sf"></div><label>মার্কার ছবি<input type="file" id="si" accept="image/*"></label><p class="m" id="sis"></p><button class="btn" id="ss">সংরক্ষণ করুন</button></div>
+  <div class="card"><h2>ইশতেহার</h2><p class="m">প্রতি অঙ্গীকারের প্রথম লাইন শিরোনাম, পরের লাইনগুলো পয়েন্ট। দুই অঙ্গীকারের মাঝে একটি ফাঁকা লাইন।</p><textarea id="pt" rows="12"></textarea><button class="btn" id="ps" style="margin-top:8px">ইশতেহার সংরক্ষণ</button></div>
+  <div class="card"><h2>ভোটার তালিকা আপলোড</h2><p class="m">JSON ফাইলটি এখান থেকে দিন। এটি শুধু আপনার Google Sheet-এ জমা হবে। নতুন আপলোডে আগের তালিকা বদলে যাবে।</p><input type="file" id="vf" accept=".json,application/json"><p id="vs" role="status"></p></div>
+  <div class="card"><h2>এজেন্ট পিন বদলান</h2><input id="np" inputmode="numeric" maxlength="12" placeholder="নতুন পিন (কমপক্ষে ৬ সংখ্যা)" aria-label="নতুন পিন"><button class="btn" id="nps" style="margin-top:8px">পিন বদলান</button></div>
+  <div class="card"><h2>ভিজিট</h2><button class="chip" id="vl">দেখুন</button><div id="vc"></div></div>
+  <div class="card"><h2>বার্তা ও মতামত</h2><button class="chip" id="ml">দেখুন</button><div id="ms"></div></div>
+  <button class="btn line" id="ao">অ্যাডমিন থেকে বের হন</button>
+ </div>
+</div>
+</main>
+<div id="slip" hidden><div><canvas id="sc" width="900" height="1120"></canvas><button class="btn" id="sd">⬇ ডাউনলোড</button><button class="btn alt" id="sh">📤 শেয়ার</button><button class="btn line" id="sx">বন্ধ করুন</button></div></div>
+<div id="tt" role="status"></div>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/agent.js"></script>
+</body></html>

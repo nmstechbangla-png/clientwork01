@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>আক্তারুজ্জামান সজল | মেম্বার পদপ্রার্থী, ৮ নং ওয়ার্ড, কে.ডি.কে ইউনিয়ন</title>
+<meta name="description" content="কে.ডি.কে ইউনিয়নের ৮ নং ওয়ার্ডের মেম্বার পদপ্রার্থী আক্তারুজ্জামান সজল: ইশতেহার, মাদকবিরোধী অঙ্গীকার, সমর্থক ব্যানার ও ভোটার সহায়তা।">
+<meta property="og:type" content="website">
+<meta property="og:title" content="আক্তারুজ্জামান সজল ভাইকে মেম্বার হিসেবে দেখতে চাই">
+<meta property="og:description" content="৮ নং ওয়ার্ড, কে.ডি.কে ইউনিয়ন, জীবননগর, চুয়াডাঙ্গা">
+<meta property="og:image" content="https://sojolmember.vercel.app/img/og.jpg">
+<meta name="theme-color" content="#14304f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar"><img src="img/icon-192.png" alt=""><div><h1 data-c="name"></h1><p><span data-c="ward"></span> · <span data-c="union"></span></p></div><button id="dk" aria-label="ডার্ক মোড">🌓</button></header>
+<main>
+<section id="home" class="on">
+ <div class="hero">
+  <div class="rays"></div>
+  <p class="want"><span data-c="name"></span> ভাইকে<br><b>মেম্বার হিসেবে দেখতে চাই</b></p>
+  <div class="arch"><img src="img/candidate.png" alt="আক্তারুজ্জামান সজল" width="450" height="570"></div>
+  <div class="plate"><small data-c="post"></small><b data-c="name"></b><span><span data-c="ward"></span>, <span data-c="union"></span>, <span data-c="area"></span></span><em id="sym" hidden></em></div>
+ </div>
+ <p class="slogan" data-c="slogan"></p>
+ <div id="cd" class="card" hidden></div>
+ <div class="row"><button class="btn" data-go="make">🖼️ ব্যানার বানান</button><button class="btn alt" id="share">📤 শেয়ার করুন</button></div>
+ <button class="btn line" id="inst" hidden>📲 সফটওয়্যার ডাউনলোড করুন</button>
+ <div class="card"><h2>পরিচিতি</h2><p data-c="bio"></p><p class="m">ভোটার এলাকা: <span data-c="villages"></span></p></div>
+ <div class="tiles"><button data-go="manifesto"><i>📜</i>ইশতেহার</button><button data-go="drug"><i>🛡️</i>মাদকবিরোধী</button><button data-go="guide"><i>🗳️</i>ভোটের গাইড</button><button data-go="form"><i>✉️</i>মতামত</button></div>
+ <div class="card" id="contact" hidden></div>
+</section>
+
+<section id="make">
+ <div class="card">
+  <h2>সমর্থক ব্যানার</h2>
+  <label>আপনার ছবি<input id="pf" type="file" accept="image/*"></label>
+  <label>আপনার নাম<input id="un" maxlength="40" placeholder="যেমন: আব্দুল করিম"></label>
+  <label>পদবী <small>(ঐচ্ছিক)</small><input id="dg" maxlength="50" placeholder="যেমন: সমাজসেবক"></label>
+  <canvas id="ed" width="300" height="370"></canvas>
+  <p class="m">ছবি আঙুলে টেনে সরান</p>
+  <input id="zm" type="range" min="0.6" max="3" step="0.02" value="1" aria-label="ছবি ছোট-বড়">
+  <div class="row"><button class="chip" id="rt">⟳ ঘোরান</button><button class="chip" id="bg">✨ ব্যাকগ্রাউন্ড মুছুন</button></div>
+  <details><summary>ব্যাকগ্রাউন্ড না মুছলে ফ্রি সাইটে মুছুন</summary><p class="m">নিচের সাইটে মুছে PNG নামিয়ে ওপরে আবার দিন।</p><p><a href="https://www.remove.bg/upload" target="_blank" rel="noopener">remove.bg</a> · <a href="https://www.photoroom.com/tools/background-remover" target="_blank" rel="noopener">Photoroom</a> · <a href="https://www.adobe.com/express/feature/image/remove-background" target="_blank" rel="noopener">Adobe Express</a></p></details>
+  <div class="designs" id="tp"></div>
+  <button class="btn" id="mk">ব্যানার বানান</button>
+  <canvas id="cv" width="1080" height="1350" hidden></canvas>
+  <div id="ac" hidden><button class="btn" id="d1">⬇ ডাউনলোড করুন</button><div class="row"><button class="btn alt" id="d2">📘 ফেসবুক</button><button class="btn alt" id="d3">💬 হোয়াটসঅ্যাপ</button></div></div>
+  <p class="m">ছবি আপনার ফোনেই তৈরি হয়, কোথাও জমা হয় না।</p>
+ </div>
+</section>
+
+<section id="manifesto"><h2 class="pg">ইশতেহার</h2><div id="mf"></div></section>
+
+<section id="drug">
+ <div class="card"><h2>🛡️ মাদকের বিরুদ্ধে অঙ্গীকার</h2>
+  <p>মাদক একটি পরিবার থেকে পুরো পাড়াকে অশান্ত করে। বিক্রির বিরুদ্ধে কঠোর থাকব, আর আসক্ত মানুষটিকে চিকিৎসায় ফেরাতে পাশে থাকব।</p>
+  <ul><li>পাড়ার অভিভাবক, শিক্ষক, ইমাম ও যুবকদের নিয়ে সচেতনতা কমিটি</li><li>মাদক বেচাকেনার খবর আইন মেনে প্রশাসনকে জানানো</li><li>খেলাধুলা ও প্রশিক্ষণে তরুণদের যুক্ত করা</li><li>চিকিৎসা ও পুনর্বাসনের তথ্য দিয়ে পরিবারকে সহায়তা</li></ul>
+ </div>
+ <div class="card"><h2>অভিভাবকদের জন্য</h2><ul><li>সন্তানের বন্ধু ও সময় কাটানোর খবর রাখুন</li><li>হঠাৎ আচরণ, ঘুম বা খরচ বদলালে শান্তভাবে কথা বলুন</li><li>লজ্জা না পেয়ে দ্রুত চিকিৎসকের পরামর্শ নিন</li></ul><p>জরুরি প্রয়োজনে <a href="tel:999">৯৯৯</a></p><button class="btn" id="join">🤝 উদ্যোগে যুক্ত হোন</button></div>
+</section>
+
+<section id="guide">
+ <div class="card"><h2>ভোটের দিনের গাইড</h2><p class="m">ধাপে চাপ দিয়ে টিক দিন</p><p id="when" hidden></p><ol id="gs"></ol></div>
+ <div class="card"><h2>মনে রাখুন</h2><ul><li>ইউপি নির্বাচনে সাধারণত তিনটি পদে ভোট দিতে হয়: চেয়ারম্যান, সংরক্ষিত নারী সদস্য ও সাধারণ সদস্য (মেম্বার)।</li><li>নিজের ইচ্ছায় ভোট দিন, কারো ভয় বা লোভে নয়।</li><li>সমস্যা হলে প্রিজাইডিং অফিসারকে জানান।</li><li>নিয়মকানুন নির্বাচন কমিশনের সর্বশেষ নির্দেশনা থেকে মিলিয়ে নিন।</li></ul></div>
+</section>
+
+<section id="form">
+ <div class="card"><h2>মতামত / সমস্যা / স্বেচ্ছাসেবক</h2>
+  <label>কী জানাতে চান?<select id="ft"><option>মতামত</option><option>সমস্যা</option><option>স্বেচ্ছাসেবক হতে চাই</option></select></label>
+  <label>নাম<input id="fn" maxlength="80"></label>
+  <label>ফোন (ঐচ্ছিক)<input id="fp" type="tel" maxlength="20"></label>
+  <label>পাড়া<select id="fw"><option value="">বেছে নিন</option><option>মোল্লাপাড়া</option><option>মুন্সীপাড়া</option><option>মন্ডলপাড়া</option><option>অন্যান্য</option></select></label>
+  <label>বার্তা<textarea id="fm" rows="4" maxlength="1000"></textarea></label>
+  <input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" id="fs">পাঠান</button><p id="fx" role="status"></p>
+ </div>
+</section>
+</main>
+<nav><button data-go="home" class="on"><i>🏠</i>হোম</button><button data-go="make"><i>🖼️</i>ব্যানার</button><button data-go="manifesto"><i>📜</i>ইশতেহার</button><button data-go="drug"><i>🛡️</i>মাদকবিরোধী</button><button data-go="guide"><i>🗳️</i>গাইড</button><button data-go="form"><i>✉️</i>মতামত</button><a href="agent.html"><i>🔒</i>এজেন্ট</a></nav>
+<button id="cb" aria-label="সহায়তা">💬<span>সহায়তা</span></button>
+<div id="cp" role="dialog" aria-label="ভোটার সহায়তা" hidden><div class="ch"><b>ভোটার সহায়তা</b><button id="cx" aria-label="বন্ধ">✕</button></div><div id="cm" aria-live="polite"></div><div id="cq"></div><form id="cf"><input id="ci" placeholder="নাম বা ভোটার নম্বর লিখুন" autocomplete="off"><button aria-label="পাঠান">➤</button></form></div>
+<div id="tt" role="status"></div>
+<script src="js/config.js"></script><script src="js/common.js"></script><script src="js/app.js"></script><script src="js/banner.js"></script><script src="js/bot.js"></script>
+</body></html>
