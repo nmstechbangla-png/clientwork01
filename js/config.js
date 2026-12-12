@@ -8,7 +8,7 @@ const CFG={
  symbol:'', symbolImg:'',        // মার্কা পেলে অ্যাডমিন → সেটিং থেকে দিন
  phone:'', wa:'', fb:'', office:'', center:'', voteDate:'',
  site:'https://sojolmember.vercel.app/',
- formUrl:'',                     // ← Apps Script Web app-এর লিংক (…/exec) এখানে বসান
+ formUrl:'https://script.google.com/macros/s/AKfycby4nzWoAb6K9HRn4uGBwb8Vp_A5Hk_MThb_kTOhbY-gYLCO76Ce3SEU6rVLbskM_rc/exec',                     // ← Apps Script Web app-এর লিংক (…/exec) এখানে বসান
  bio:'আক্তারুজ্জামান সজল কে.ডি.কে ইউনিয়নের ৮ নং ওয়ার্ডের মেম্বার পদপ্রার্থী। ওয়ার্ডের প্রতিটি পাড়ার মানুষের কথা শোনা, ন্যায্য সেবা পৌঁছে দেওয়া এবং মাদকমুক্ত নিরাপদ সমাজ গড়াই তাঁর লক্ষ্য।',
  pledges:[
   {t:'ভাতা ও সরকারি সহায়তায় স্বচ্ছতা',pts:['যোগ্য মানুষের তালিকা প্রকাশ্যে যাচাই','ভাতা বা কার্ডের জন্য কোনো টাকা নয়','বয়স্ক, বিধবা ও প্রতিবন্ধীদের আবেদনে সহায়তা']},

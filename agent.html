@@ -33,15 +33,14 @@ body{padding-bottom:30px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs but
 
 <div id="adm" hidden>
  <div class="card" id="al"><h2>অ্যাডমিন লগইন</h2>
+  <label>ইউজার<input id="un" autocomplete="username" autocapitalize="none"></label>
   <label>পাসওয়ার্ড<input id="pw" type="password" autocomplete="current-password"></label>
-  <button class="btn" id="o1" style="margin-top:12px">ইমেইলে কোড পাঠান</button>
-  <div id="o2w" hidden><label>৬ সংখ্যার কোড<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="btn" id="o2" style="margin-top:12px">লগইন</button></div>
+  <button class="btn" id="o1" style="margin-top:12px">লগইন</button>
   <p id="ae" role="status"></p></div>
  <div id="ap" hidden>
   <div class="card"><h2>সাইটের তথ্য</h2><div id="sf"></div><label>মার্কার ছবি<input type="file" id="si" accept="image/*"></label><p class="m" id="sis"></p><button class="btn" id="ss">সংরক্ষণ করুন</button></div>
   <div class="card"><h2>ইশতেহার</h2><p class="m">প্রতি অঙ্গীকারের প্রথম লাইন শিরোনাম, পরের লাইনগুলো পয়েন্ট। দুই অঙ্গীকারের মাঝে একটি ফাঁকা লাইন।</p><textarea id="pt" rows="12"></textarea><button class="btn" id="ps" style="margin-top:8px">ইশতেহার সংরক্ষণ</button></div>
   <div class="card"><h2>ভোটার তালিকা আপলোড</h2><p class="m">JSON ফাইলটি এখান থেকে দিন। এটি শুধু আপনার Google Sheet-এ জমা হবে। নতুন আপলোডে আগের তালিকা বদলে যাবে।</p><input type="file" id="vf" accept=".json,application/json"><p id="vs" role="status"></p></div>
-  <div class="card"><h2>এজেন্ট পিন বদলান</h2><input id="np" inputmode="numeric" maxlength="12" placeholder="নতুন পিন (কমপক্ষে ৬ সংখ্যা)" aria-label="নতুন পিন"><button class="btn" id="nps" style="margin-top:8px">পিন বদলান</button></div>
   <div class="card"><h2>ভিজিট</h2><button class="chip" id="vl">দেখুন</button><div id="vc"></div></div>
   <div class="card"><h2>বার্তা ও মতামত</h2><button class="chip" id="ml">দেখুন</button><div id="ms"></div></div>
   <button class="btn line" id="ao">অ্যাডমিন থেকে বের হন</button>

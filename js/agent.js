@@ -76,10 +76,10 @@ function stats(){
 
 // ---------- অ্যাডমিন ----------
 const adm=async(action,more)=>{const r=await api({action,token,...more});if(!r.ok){toast(r.err);if(r.relogin)logout()}return r};
-function logout(){token='';SS.s('tk',null);$('ap').hidden=true;$('al').hidden=false;$('o2w').hidden=true;$('pw').value=$('code').value=''}
+function logout(){token='';SS.s('tk',null);$('ap').hidden=true;$('al').hidden=false;$('pw').value=''}
 $('ao').onclick=logout;
-$('o1').onclick=async()=>{const b=$('o1');b.disabled=true;$('ae').textContent='পাঠানো হচ্ছে…';const r=await api({action:'otp1',pw:$('pw').value});b.disabled=false;$('ae').textContent=r.ok?r.mail+' ঠিকানায় কোড গেছে।':r.err;if(r.ok)$('o2w').hidden=false};
-$('o2').onclick=async()=>{const r=await api({action:'otp2',pw:$('pw').value,code:d2a($('code').value)});if(!r.ok)return $('ae').textContent=r.err;token=r.token;SS.s('tk',token);$('ae').textContent='';panel()};
+$('o1').onclick=async()=>{const b=$('o1');b.disabled=true;$('ae').textContent='যাচাই হচ্ছে…';const r=await api({action:'login',user:$('un').value.trim(),pw:$('pw').value});b.disabled=false;if(!r.ok)return $('ae').textContent=r.err;token=r.token;SS.s('tk',token);$('ae').textContent='';panel()};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('o1').click()};
 const FIELDS=[['symbol','মার্কার নাম'],['slogan','স্লোগান'],['bio','পরিচিতি'],['phone','ফোন'],['wa','হোয়াটসঅ্যাপ নম্বর'],['fb','ফেসবুক লিংক'],['office','অফিসের ঠিকানা'],['center','ভোটকেন্দ্র'],['voteDate','ভোটের তারিখ']];
 let symImg='';
 function panel(){
@@ -100,7 +100,6 @@ $('vf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const o=$('vs'
   if(!confirm(bn(rows.length)+'টি এন্ট্রি আপলোড হবে। আগের তালিকা বদলে যাবে।'))return;
   o.textContent='আপলোড হচ্ছে…';const r=await adm('voters_put',{rows});o.textContent=r.ok?'✓ '+bn(r.n)+'টি এন্ট্রি জমা হয়েছে':r.err;
  }catch(x){o.textContent='ফাইলটি ঠিক নয়।'}finally{e.target.value=''}};
-$('nps').onclick=async()=>{const r=await adm('pin_set',{pin:d2a($('np').value.trim())});if(r.ok){$('np').value='';toast('পিন বদলেছে ✓')}};
 const NM={visit:'মোট ভিজিট',home:'হোম',make:'ব্যানার পেজ',manifesto:'ইশতেহার',drug:'মাদকবিরোধী',guide:'গাইড',form:'মতামত',chat:'সহায়তা',share:'শেয়ার',install:'ইনস্টল',ban1:'ব্যানার ১',ban2:'ব্যানার ২',ban3:'ব্যানার ৩'};
 $('vl').onclick=async()=>{const r=await adm('sx_get');if(r.ok)$('vc').innerHTML=r.rows.length?bars(r.rows.map(([k,n])=>[NM[k]||k,n])):'<p class="m">এখনো কিছু নেই।</p>'};
 $('ml').onclick=async()=>{const r=await adm('msgs');if(r.ok)$('ms').innerHTML=r.rows.length?r.rows.map(([t,ty,n,p,w,m])=>`<hr><b>${esc(n)}</b> · ${esc(ty)}<div class="m">${esc(new Date(t).toLocaleString('bn-BD'))} · ${esc(w)} ${p?'· <a href="tel:'+esc(String(p).replace(/[^\d+]/g,''))+'">'+esc(p)+'</a>':''}</div><p>${esc(m)}</p>`).join(''):'<p class="m">এখনো কোনো বার্তা নেই।</p>'};
