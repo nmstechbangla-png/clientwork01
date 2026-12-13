@@ -1,22 +1,18 @@
-// এজেন্ট পেজের অ্যাডমিন ট্যাব। লগিন: পাসওয়ার্ড + Gmail-এ আসা কোড (Apps Script: apps-script/Code.gs)
-let admPW=null,admTok=null,admTab='msg',admRows=[],admSeen=null,admEv=[],admSt={},admPr=[];
+// এজেন্ট পেজের অ্যাডমিন ট্যাব। লগিন: ইউজারনেম + পাসওয়ার্ড (Apps Script: apps-script/Code.gs)
+let admTok=null,admUser='',admTab='msg',admRows=[],admSeen=null,admEv=[],admSt={},admPr=[];
 const admSay=m=>$('ae')?$('ae').textContent=m:toast(m),admTy=['মতামত','সমস্যা জানান','স্বেচ্ছাসেবক হতে চাই','স্লিপ অনুরোধ','ভুল তথ্য','ভোট দিয়েছে'],STS=['নতুন','চলমান','সমাধান হয়েছে'];
 const IS='width:100%;min-height:42px;border:1.5px solid var(--ln,#ccd);border-radius:10px;padding:6px 10px;font:inherit;background:transparent;color:inherit;margin:4px 0';
-async function admApi(b){if(!CFG.formUrl)throw new Error('formUrl নেই');const rs=await fetch(CFG.formUrl,{method:'POST',body:JSON.stringify(Object.assign({token:admTok,pw:admPW},b))}),tx=await rs.text();let r;try{r=JSON.parse(tx)}catch(e){throw new Error('Apps Script থেকে ভুল উত্তর: '+tx.replace(/<[^>]*>/g,' ').trim().slice(0,80)+' — নতুন Code.gs পেস্ট করে New version Deploy করেছেন কিনা দেখুন।')}
+async function admApi(b){if(!CFG.formUrl)throw new Error('formUrl নেই');const rs=await fetch(CFG.formUrl,{method:'POST',body:JSON.stringify(Object.assign({token:admTok},b))}),tx=await rs.text();let r;try{r=JSON.parse(tx)}catch(e){throw new Error('Apps Script থেকে ভুল উত্তর: '+tx.replace(/<[^>]*>/g,' ').trim().slice(0,80)+' — নতুন Code.gs পেস্ট করে New version Deploy করেছেন কিনা দেখুন।')}
  if(r.relogin){admTok=null;adm();throw new Error(r.err)}return r}
 function adm(){if(admTok)return admMain();
- $('v3').innerHTML=`<div class="h2" style="margin-top:0">🔐 অ্যাডমিন লগিন</div><p class="m" style="margin:0 0 6px">পাসওয়ার্ড দিলে আপনার Gmail-এ একটি ৬ ডিজিটের কোড যাবে। প্রতিবার নতুন কোড আসে।</p><label for="apw">পাসওয়ার্ড</label><input id="apw" type="password" autocomplete="off"><button class="pri" id="ag">কোড পাঠান</button><p class="err" id="ae"></p>`;
- $('ag').onclick=admStep1;$('apw').onkeydown=e=>{if(e.key==='Enter')admStep1()}}
-async function admStep1(){const pw=$('apw').value;if(!pw)return admSay('পাসওয়ার্ড লিখুন।');admSay('কোড পাঠানো হচ্ছে…');admPW=pw;
- try{const r=await admApi({action:'otp1'});if(!r.ok){admPW=null;return admSay(r.err)}
-  $('v3').innerHTML=`<div class="h2" style="margin-top:0">📧 কোড দিন</div><p class="m" style="margin:0 0 6px">${esc(r.mail)} ঠিকানায় কোড পাঠানো হয়েছে (১০ মিনিট চলবে)। স্প্যাম ফোল্ডারও দেখুন।</p><input id="aco" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="৬ ডিজিটের কোড" style="${IS};font-size:22px;letter-spacing:6px;text-align:center"><button class="pri" id="ag">লগিন করুন</button><button class="pri" id="an" style="background:var(--mut);margin-top:8px">নতুন কোড পাঠান</button><p class="err" id="ae"></p>`;
-  $('ag').onclick=admStep2;$('aco').onkeydown=e=>{if(e.key==='Enter')admStep2()};$('an').onclick=()=>{admPW=null;adm()};$('aco').focus()}
- catch(x){admPW=null;admSay(x.message.indexOf('Failed')>=0||x.message.indexOf('fetch')>=0?'Apps Script লিংকে পৌঁছানো যায়নি। Deploy-এ Who has access: Anyone আছে কিনা এবং config.js-এর formUrl ঠিক কিনা দেখুন।':x.message)}}
-async function admStep2(){const code=($('aco').value||'').replace(/\D/g,'');if(code.length!==6)return admSay('৬ ডিজিটের কোড লিখুন।');admSay('যাচাই হচ্ছে…');
- try{const r=await admApi({action:'otp2',code});if(!r.ok){if(r.expired){admPW=null;setTimeout(adm,1500)}return admSay(r.err)}admTok=r.token;admMain()}catch(x){admSay(x.message)}}
-function admTabs(){const T=[['msg','📩 বার্তা'],['vol','🙋 স্বেচ্ছাসেবক'],['pr','🛠️ সমস্যা'],['ev','🗓️ কর্মসূচি'],['st','⚙️ সেটিং'],['vt','🗳️ ভোটার লিস্ট'],['news','📰 খবর'],['vid','🎬 ভিডিও'],['cn','📝 কনটেন্ট'],['sx','📊 পরিসংখ্যান']];
+ $('v3').innerHTML=`<div class="h2" style="margin-top:0">🔐 অ্যাডমিন লগিন</div><label for="aus">ইউজারনেম</label><input id="aus" autocomplete="username" autocapitalize="none" spellcheck="false" style="${IS}"><label for="apw">পাসওয়ার্ড</label><input id="apw" type="password" autocomplete="current-password" style="${IS}"><button class="pri" id="ag">লগিন করুন</button><p class="err" id="ae"></p>`;
+ $('ag').onclick=admLogin;$('aus').onkeydown=$('apw').onkeydown=e=>{if(e.key==='Enter')admLogin()}}
+async function admLogin(){const user=$('aus').value.trim(),pw=$('apw').value;if(!user||!pw)return admSay('ইউজারনেম ও পাসওয়ার্ড লিখুন।');admSay('যাচাই হচ্ছে…');
+ try{const r=await admApi({action:'login',user,pw});if(!r.ok)return admSay(r.err);admTok=r.token;admUser=r.user;admMain()}
+ catch(x){admSay(x.message.indexOf('fetch')>=0?'Apps Script লিংকে পৌঁছানো যায়নি। Deploy-এ Who has access: Anyone আছে কিনা এবং config.js-এর formUrl ঠিক কিনা দেখুন।':x.message)}}
+function admTabs(){const T=[['msg','📩 বার্তা'],['vol','🙋 স্বেচ্ছাসেবক'],['pr','🛠️ সমস্যা'],['ev','🗓️ কর্মসূচি'],['st','⚙️ সেটিং'],['vt','🗳️ ভোটার লিস্ট'],['sec','🔐 লগিন ও পিন'],['news','📰 খবর'],['vid','🎬 ভিডিও'],['cn','📝 কনটেন্ট'],['sx','📊 পরিসংখ্যান']];
  return `<div class="ch" id="atb">${T.map(t=>`<button data-t="${t[0]}"${admTab==t[0]?' class="on"':''}>${t[1]}</button>`).join('')}<button data-t="out">বের হন</button></div><div id="abd"></div>`}
-async function admMain(){$('v3').innerHTML=admTabs();$('atb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='out'){admTok=admPW=null;admRows=[];admSeen=null;return adm()}admTab=b.dataset.t;admMain()};
+async function admMain(){$('v3').innerHTML=admTabs();$('atb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='out'){admTok=null;admRows=[];admSeen=null;return adm()}admTab=b.dataset.t;admMain()};
  const bd=$('abd');bd.innerHTML='<p class="m">লোড হচ্ছে…</p>';
  try{
   if(admTab==='msg'||admTab==='vol'){const r=await admApi({action:'list'});admRows=r.rows||[];admTab==='msg'?admShow(admRows):admVol(admRows)}
@@ -24,6 +20,7 @@ async function admMain(){$('v3').innerHTML=admTabs();$('atb').onclick=e=>{const 
   else if(admTab==='pr'){const r=await admApi({action:'pr_list'});admPr=r.rows||[];admPrShow()}
   else if(admTab==='news')await admNews();else if(admTab==='vid')await admVid();else if(admTab==='cn')await admCn();else if(admTab==='sx')await admSx();
   else if(admTab==='vt')admVoters();
+  else if(admTab==='sec')admSec();
   else if(admTab==='st'){const r=await admApi({action:'st_get'});admSt=r.settings||{};admStShow()}
  }catch(x){bd.innerHTML='<p class="err">'+esc(x.message)+'</p>'}}
 const admClk=e=>{const b=e.target.closest('[data-u]');if(!b)return;b.dataset.u.startsWith('tel')?location.href=b.dataset.u:open(b.dataset.u,'_blank','noopener')};
@@ -60,14 +57,22 @@ function admStShow(){const S=admSt,W=[8];
 
 {const s=document.createElement('script');s.src='js/admin2.js?v10';document.head.appendChild(s)}
 
-// ---------- ভোটার তালিকা আপলোড ও এজেন্ট পিন ----------
+// ---------- ভোটার তালিকা আপলোড ----------
 function admVoters(){
  $('abd').innerHTML=`<div class="h2" style="margin-top:0">ভোটার তালিকা আপডেট</div><p class="m">JSON ফাইল বেছে নিন। নতুন আপলোডে আগের তালিকা বদলে যাবে। তালিকা শুধু আপনার Google Sheet-এ থাকে।</p><input type="file" id="vf" accept=".json,application/json"><p class="err" id="ae"></p>
-<div class="h2" style="margin-top:18px">এজেন্ট পিন বদলান</div><input id="np" inputmode="numeric" maxlength="6" placeholder="নতুন ৬ সংখ্যার পিন" style="${IS}"><button class="pri" id="nps">পিন বদলান</button>`;
+`;
  $('vf').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const j=JSON.parse(await f.text()),list=Array.isArray(j)?j:j.voters;if(!Array.isArray(list)||!list.length)return admSay('ফাইলটি ঠিক নয়।');
    const rows=list.map(v=>[v.serial,v.gender,v.name||'',v.voter_no||'',v.father||'',v.mother||'',v.profession||'',v.date_of_birth||'',v.address||'',v.status==='active'?'':v.status||'']);
    if(!confirm(a2b(rows.length)+'টি এন্ট্রি আপলোড হবে। আগের তালিকা বদলে যাবে।'))return;
    admSay('আপলোড হচ্ছে…');const r=await admApi({action:'voters_put',rows});admSay(r.ok?'✓ '+a2b(r.n)+'টি এন্ট্রি জমা হয়েছে। নতুন তালিকা দেখতে পেজটি রিফ্রেশ করুন।':r.err)
-  }catch(x){admSay(x.message||'ফাইলটি পড়া যায়নি।')}finally{e.target.value=''}};
- $('nps').onclick=async()=>{const p=d2a($('np').value.trim());if(!/^\d{6}$/.test(p))return admSay('৬ সংখ্যার পিন দিন।');try{const r=await admApi({action:'pin_set',pin:p});admSay(r.ok?'পিন বদলেছে ✓':r.err)}catch(x){admSay(x.message)}}}
+  }catch(x){admSay(x.message||'ফাইলটি পড়া যায়নি।')}finally{e.target.value=''}};}
+// ---------- ইউজার, পাসওয়ার্ড ও এজেন্ট পিন ----------
+function admSec(){
+ $('abd').innerHTML=`<div class="h2" style="margin-top:0">ইউজার ও পাসওয়ার্ড বদলান</div><label for="cu">ইউজারনেম</label><input id="cu" value="${esc(admUser)}" autocapitalize="none" spellcheck="false" style="${IS}"><label for="cp1">নতুন পাসওয়ার্ড (না বদলালে খালি রাখুন)</label><input id="cp1" type="password" autocomplete="new-password" style="${IS}"><label for="cp2">নতুন পাসওয়ার্ড আবার</label><input id="cp2" type="password" autocomplete="new-password" style="${IS}"><label for="cp0">বর্তমান পাসওয়ার্ড</label><input id="cp0" type="password" autocomplete="current-password" style="${IS}"><button class="pri" id="cs">সংরক্ষণ করুন</button>
+<div class="h2" style="margin-top:18px">এজেন্ট পিন বদলান</div><input id="np" inputmode="numeric" maxlength="6" placeholder="নতুন ৬ সংখ্যার পিন" style="${IS}"><button class="pri" id="nps">পিন বদলান</button><p class="err" id="ae"></p>`;
+ $('cs').onclick=async()=>{const user=$('cu').value.trim(),pw=$('cp1').value,old=$('cp0').value;
+  if(!old)return admSay('বর্তমান পাসওয়ার্ড দিন।');if(pw!==$('cp2').value)return admSay('নতুন পাসওয়ার্ড দুই ঘরে মেলেনি।');
+  try{const r=await admApi({action:'cred_set',user,pw,old});if(!r.ok)return admSay(r.err);admTok=r.token;admUser=r.user;$('cp0').value=$('cp1').value=$('cp2').value='';admSay('সংরক্ষিত ✓')}catch(x){admSay(x.message)}};
+ $('nps').onclick=async()=>{const p=d2a($('np').value.trim());if(!/^\d{6}$/.test(p))return admSay('৬ সংখ্যার পিন দিন।');
+  try{const r=await admApi({action:'pin_set',pin:p});if(!r.ok)return admSay(r.err);try{sessionStorage.setItem('vp',p)}catch(e){}$('np').value='';admSay('পিন বদলেছে ✓')}catch(x){admSay(x.message)}}}

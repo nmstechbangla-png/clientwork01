@@ -1,5 +1,5 @@
 // অ্যাডমিনের নতুন ট্যাব (ভার্সন ১১): ভোট কেন্দ্র, সমর্থন ও রেফারেল, জরিপ ও টাইমলাইন, বিশ্লেষণ, এআই সহকারী, ব্যাকআপ
-// admin.js-এর পরে লোড হয়; লগইন (পাসওয়ার্ড + Gmail কোড) আগের মতোই।
+// admin.js-এর পরে লোড হয়; লগইন (ইউজারনেম + পাসওয়ার্ড) আগের মতোই।
 (function(){
 const B=()=>$('abd'),ld=()=>{B().innerHTML='<p class="m">লোড হচ্ছে…</p>'},ok=m=>toast(m||'সংরক্ষিত ✓');
 const I=a=>`<input style="${IS}" ${a}>`,TA=(a,v,r)=>`<textarea style="${IS};min-height:${r||70}px;resize:vertical" ${a}>${esc(v||'')}</textarea>`;
@@ -8,11 +8,11 @@ const bar=(l,v,mx,c)=>`<div style="margin:8px 0"><div style="display:flex;justif
 const todayBD=()=>new Date(Date.now()+6*36e5).toISOString().slice(0,10);
 const NEW=['cen','sup','pl','an','ai','bk'];
 // ---- ট্যাব তালিকা ও মূল রাউটার ----
-admTabs=function(){const T=[['msg','📩 বার্তা'],['vol','🙋 স্বেচ্ছাসেবক'],['pr','🛠️ সমস্যা'],['ev','🗓️ কর্মসূচি'],['cen','📍 ভোট কেন্দ্র'],['sup','🤝 সমর্থন'],['pl','🗳️ জরিপ'],['st','⚙️ সেটিং'],['vt','🗳️ ভোটার লিস্ট'],['news','📰 খবর'],['vid','🎬 ভিডিও'],['cn','📝 কনটেন্ট'],['sx','📊 পরিসংখ্যান'],['an','📈 বিশ্লেষণ'],['ai','🤖 সহকারী'],['bk','💾 ব্যাকআপ']];
+admTabs=function(){const T=[['msg','📩 বার্তা'],['vol','🙋 স্বেচ্ছাসেবক'],['pr','🛠️ সমস্যা'],['ev','🗓️ কর্মসূচি'],['cen','📍 ভোট কেন্দ্র'],['sup','🤝 সমর্থন'],['pl','🗳️ জরিপ'],['st','⚙️ সেটিং'],['vt','🗳️ ভোটার লিস্ট'],['sec','🔐 লগিন ও পিন'],['news','📰 খবর'],['vid','🎬 ভিডিও'],['cn','📝 কনটেন্ট'],['sx','📊 পরিসংখ্যান'],['an','📈 বিশ্লেষণ'],['ai','🤖 সহকারী'],['bk','💾 ব্যাকআপ']];
  return `<div class="ch" id="atb">${T.map(t=>`<button data-t="${t[0]}"${admTab==t[0]?' class="on"':''}>${t[1]}</button>`).join('')}<button data-t="out">বের হন</button></div><div id="abd"></div>`};
 const _main=admMain;
 admMain=async function(){if(NEW.indexOf(admTab)<0)return _main();
- $('v3').innerHTML=admTabs();$('atb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='out'){admTok=admPW=null;admRows=[];admSeen=null;return adm()}admTab=b.dataset.t;admMain()};
+ $('v3').innerHTML=admTabs();$('atb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='out'){admTok=null;admRows=[];admSeen=null;return adm()}admTab=b.dataset.t;admMain()};
  ld();try{await H[admTab]()}catch(x){B().innerHTML='<p class="err">'+esc(x.message)+'</p>'}};
 const H={};
 const ctSave=async(key,value)=>{const r=await admApi({action:'ct_save',key,value});if(!r.ok)throw new Error(r.err||'সংরক্ষণ হয়নি');return r};
